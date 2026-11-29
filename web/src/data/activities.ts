@@ -1,4 +1,13 @@
 export default [
+    {
+    eventId: '317186403',
+    title: 'Event Sourcing at Medoma',
+    date: '2026-11-26',
+    at: 'Medoma',
+    attendees: 35,
+    summary:
+      'Mikael walked us through how event sourcing is implemented at Medoma: why it was chosen, the mistakes made along the way, and the solutions put in place to mitigate them.',
+  },
   {
     eventId: '316461144',
     title: 'The benefits of A/B testing',
