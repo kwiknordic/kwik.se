@@ -26,7 +26,7 @@ function paramValue(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value
 }
 
-export default async function TipsPage({ initialKind = 'movies', basePath = '/tips', searchParams = {} }: { initialKind?: CollectionType; basePath?: string; searchParams?: TipsSearchParams }) {
+export default async function TipsPage({ initialKind = 'movies', basePath = '/tips', searchParams }: { initialKind?: CollectionType; basePath?: string; searchParams: Promise<TipsSearchParams> }) {
   let articles: ArticleItem[] = []
   if (initialKind === 'articles') {
     try {
@@ -80,11 +80,12 @@ export default async function TipsPage({ initialKind = 'movies', basePath = '/ti
     rating: 0,
   }))
 
+  const query = await searchParams
   const filters: TipsFilters = {
-    q: paramValue(searchParams.q),
-    status: paramValue(searchParams.status),
-    stars: paramValue(searchParams.stars),
-    page: paramValue(searchParams.page),
+    q: paramValue(query.q),
+    status: paramValue(query.status),
+    stars: paramValue(query.stars),
+    page: paramValue(query.page),
   }
   const table = (() => {
     switch (initialKind) {
