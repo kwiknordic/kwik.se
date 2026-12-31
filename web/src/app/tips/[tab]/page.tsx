@@ -17,5 +17,5 @@ export default async function TipsTabPage({ params, searchParams }: { params: Pr
   const { tab } = await params
   if (!isTipsTab(tab)) notFound()
   const initialKind = tabKinds[tab]
-  return <TipsPage initialKind={initialKind} basePath={`/tips/${tab}`} searchParams={await searchParams} />
+  return <TipsPage initialKind={initialKind} basePath={`/tips/${tab}`} searchParams={searchParams} />
 }
